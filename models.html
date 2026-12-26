@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The model development workflow and the ASL alphabet recognition CNN built for the Kagglexplored project.">
+  <meta name="theme-color" content="#080909">
+  <title>Models | Kagglexplored</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="index.html" aria-label="Kagglexplored home">Kaggle<span>explored</span></a>
+    <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="mainNav">Menu ☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="features.html">Features</a>
+<a href="tutorial.html">Tutorials</a>
+<a href="models.html" aria-current="page">Models</a>
+<a href="benefits.html">Benefits & Risks</a>
+<a href="survey.html">Survey</a>
+<a href="results.html">Results</a>
+<a href="about.html">About</a></nav>
+  </div>
+</header>
+<main>
+<section class="page-hero"><div class="container"><p class="eyebrow">MODEL DEVELOPMENT</p><h1>Models<br><span>built on Kaggle.</span></h1><p>See the workflow we followed for every model, and a closer look at how we trained a CNN to recognise American Sign Language letters.</p></div></section>
+
+<section class="section"><div class="container">
+<div class="section-heading"><div><p class="eyebrow">PROCESS</p><h2>General steps for all models</h2></div><p>Every model in this project followed the same thirteen-step process, from setting up the notebook to testing on new images.</p></div>
+<ol class="steps-grid">
+<li class="step-card"><span class="step-num">01</span><p>Import libraries and check GPU</p></li>
+<li class="step-card"><span class="step-num">02</span><p>Configure settings and locate dataset</p></li>
+<li class="step-card"><span class="step-num">03</span><p>Clean, validate and resize images</p></li>
+<li class="step-card"><span class="step-num">04</span><p>Split training, validation and testing data</p></li>
+<li class="step-card"><span class="step-num">05</span><p>Prepare input pipeline</p></li>
+<li class="step-card"><span class="step-num">06</span><p>Build selected models</p></li>
+<li class="step-card"><span class="step-num">07</span><p>Train models</p></li>
+<li class="step-card"><span class="step-num">08</span><p>Display accuracy and loss graphs</p></li>
+<li class="step-card"><span class="step-num">09</span><p>Evaluate and compare models</p></li>
+<li class="step-card"><span class="step-num">10</span><p>Save trained models</p></li>
+<li class="step-card"><span class="step-num">11</span><p>Predict unseen test images</p></li>
+<li class="step-card"><span class="step-num">12</span><p>Test your own image</p></li>
+<li class="step-card"><span class="step-num">13</span><p>Optional upload interface</p></li>
+</ol></div></section>
+
+<section class="section section-tint"><div class="container">
+<div class="section-heading"><div><p class="eyebrow">CASE STUDY</p><h2>ASL Alphabet Recognition Using CNN</h2></div><p>Model development and training on the Kaggle ASL Alphabet dataset.</p></div>
+
+<div class="model-card">
+<h3>The dataset</h3>
+<p>We created a Kaggle Notebook using the Kaggle ASL Alphabet dataset. The dataset contains 87,000 images across 29 categories: letters A–Z, plus Delete, Nothing, and Space.</p>
+<p>We verified the dataset structure by checking folders, confirming all 29 categories (3,000 images per category), and inspecting sample hand-sign images.</p>
+<div class="stat-row">
+<div class="stat-box"><b>87,000</b><span>images in total</span></div>
+<div class="stat-box"><b>29</b><span>categories</span></div>
+<div class="stat-box"><b>3,000</b><span>images per category</span></div>
+</div></div>
+
+<div class="model-card">
+<h3>Preparing the data</h3>
+<p>We resized all images to 128 × 128 pixels, converted them into a numerical format, and split the dataset into three subsets:</p>
+<div class="split-bar" role="img" aria-label="Training 70 percent, validation 15 percent, testing 15 percent"><span class="split-train" style="width:70%">Training 70%</span><span class="split-val" style="width:15%">Val 15%</span><span class="split-test" style="width:15%">Test 15%</span></div>
+<ul class="split-list">
+<li><strong>Training set:</strong> 70% (60,900 images)</li>
+<li><strong>Validation set:</strong> 15% (13,050 images)</li>
+<li><strong>Testing set:</strong> 15% (13,050 images)</li>
+</ul></div>
+
+<div class="model-card">
+<h3>Building and training the CNN</h3>
+<p>We built a Convolutional Neural Network (CNN) using TensorFlow and Keras to extract visual features and classify images into the 29 ASL categories.</p>
+<p>We trained the model for 15 epochs with a batch size of 64, using the validation set to monitor learning progress across epochs.</p>
+<div class="chip-row"><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">128 × 128 input</span><span class="chip">15 epochs</span><span class="chip">Batch size 64</span></div></div>
+
+<div class="model-card">
+<h3>Evaluation on unseen data</h3>
+<p>We evaluated the trained model on the unseen testing dataset, achieving:</p>
+<div class="stat-row two">
+<div class="stat-box highlight"><b>98.22%</b><span>Test accuracy</span></div>
+<div class="stat-box highlight"><b>0.0619</b><span>Test loss</span></div>
+</div></div>
+
+<div class="model-card">
+<h3>Testing a single image</h3>
+<p>We tested the model on an individual preprocessed hand-sign image, generating both a class prediction and a confidence score.</p>
+<div class="predict-grid">
+<figure class="predict-figure"><img src="assets/asl-prediction.jpg" alt="Kaggle notebook output showing a hand sign for the letter A with actual A, predicted A and 99.90 percent confidence" loading="lazy"><figcaption>Notebook output for a test hand-sign image.</figcaption></figure>
+<dl class="predict-list">
+<div><dt>Actual sign</dt><dd>A</dd></div>
+<div><dt>Predicted sign</dt><dd>A</dd></div>
+<div><dt>Confidence</dt><dd>99.90%</dd></div>
+<div><dt>Result</dt><dd class="correct">CORRECT</dd></div>
+</dl></div></div>
+
+</div></section>
+<section class="section"><div class="container">
+<div class="section-heading"><div><p class="eyebrow">CASE STUDY</p><h2>Cat vs Dog Classifier</h2></div><p>An AI-powered image classification project comparing a Simple CNN with a pretrained EfficientNetB0.</p></div>
+
+<div class="model-card">
+<h3>Overview</h3>
+<p>The Cat vs Dog Classifier is an AI-powered image classification project developed using Kaggle and Deep Learning. It explores Simple CNN and pretrained EfficientNetB0, providing hands-on experience in data cleaning, preprocessing, model development, training, evaluation and image prediction.</p>
+<div class="chip-row"><span class="chip">Kaggle</span><span class="chip">Deep Learning</span><span class="chip">Simple CNN</span><span class="chip">EfficientNetB0</span></div></div>
+
+<div class="model-card">
+<h3>1. Initial setup</h3>
+<ol class="plain-steps">
+<li><strong>Add Input:</strong> search and add <code>microsoft-catsvsdogs-dataset</code> by <code>shaunthesheep</code>.</li>
+<li><strong>Accelerator:</strong> Session Options → Accelerator → GPU T4 x2.</li>
+<li><strong>Internet:</strong> turn ON if pretrained weights or external libraries are required.</li>
+</ol></div>
+
+<div class="model-card">
+<h3>2. Model configuration</h3>
+<p>Set the dataset path, image size, batch size, epochs and model choice.</p>
+<p><code>MODEL_CHOICE = "both"</code> &nbsp;(options: <code>"pretrained"</code>, <code>"cnn"</code>, <code>"both"</code>)</p>
+<p>Saved models: <code>/kaggle/working/cat_dog_pretrained.keras</code> and <code>/kaggle/working/cat_dog_cnn.keras</code></p></div>
+
+<div class="model-card">
+<h3>3. Execution steps</h3>
+<p>Run all notebook cells one by one, from top to bottom.</p></div>
+
+<div class="model-card">
+<h3>4. Dataset and training details</h3>
+<div class="stat-row two">
+<div class="stat-box"><b>25,002</b><span>original images</span></div>
+<div class="stat-box"><b>24,998</b><span>clean images</span></div>
+</div>
+<div class="split-bar" role="img" aria-label="Training 17,498, validation 3,750, testing 3,750 images"><span class="split-train" style="width:70%">Training 17,498</span><span class="split-val" style="width:15%">Val 3,750</span><span class="split-test" style="width:15%">Test 3,750</span></div>
+<div class="chip-row"><span class="chip">Image size 160 × 160</span><span class="chip">Batch size 64</span><span class="chip">Maximum epochs 15</span></div></div>
+
+<div class="model-card">
+<h3>5. Final model results</h3>
+<div class="compare-grid">
+<div class="compare-card best"><h4>EfficientNetB0 (Pretrained)</h4><b>98.37%</b><span>test accuracy</span><div class="bar"><i style="width:98.37%"></i></div><p>11 epochs (Early Stopping)</p></div>
+<div class="compare-card"><h4>Simple CNN</h4><b>88.00%</b><span>test accuracy</span><div class="bar"><i style="width:88%"></i></div><p>15 epochs</p></div>
+</div></div>
+
+<div class="model-card">
+<h3>6. Individual image prediction</h3>
+<p>Both models identified the example image as <strong>Cat</strong>.</p>
+<div class="predict-grid">
+<figure class="predict-figure"><img src="assets/catdog-prediction.jpg" alt="Kaggle notebook showing a tabby cat image with both models predicting Cat: EfficientNetB0 at 99.93 percent and Simple CNN at 99.96 percent confidence" loading="lazy"><figcaption>Notebook output for the example image.</figcaption></figure>
+<dl class="predict-list">
+<div><dt>Pretrained EfficientNetB0</dt><dd>Cat · 99.93%</dd></div>
+<div><dt>Simple CNN</dt><dd>Cat · 99.96%</dd></div>
+</dl></div></div>
+
+<div class="model-card">
+<h3>7. Overall workflow</h3>
+<ol class="flow-row"><li>Dataset</li><li>Preprocessing</li><li>Model Building</li><li>Training</li><li>Evaluation</li><li>Saving</li><li>Prediction</li></ol></div>
+
+</div></section>
+<section class="section section-tint"><div class="container">
+<div class="section-heading"><div><p class="eyebrow">CASE STUDY</p><h2>Plant Disease Classification System</h2></div><p>A custom CNN for identifying plant leaf diseases from uploaded images.</p></div>
+
+<div class="model-card">
+<h3>Overview</h3>
+<p>A deep learning-based web application that identifies plant leaf diseases from uploaded images using a Convolutional Neural Network (CNN) developed from scratch with TensorFlow and Keras.</p>
+<div class="chip-row"><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Custom CNN</span><span class="chip">PlantVillage</span></div></div>
+
+<div class="model-card">
+<h3>1. Initial setup</h3>
+<ul class="plain-steps">
+<li>Developed using Python, TensorFlow, and Keras.</li>
+<li>Implemented in Kaggle Notebook.</li>
+<li>Used the PlantVillage dataset for plant leaf image classification.</li>
+<li>Enabled the Accelerator GPU T4x2.</li>
+</ul></div>
+
+<div class="model-card">
+<h3>2. Model configuration</h3>
+<ul class="plain-steps">
+<li>Custom CNN architecture with four convolutional layers.</li>
+<li>Input image size: 128 × 128 pixels.</li>
+</ul></div>
+
+<div class="model-card">
+<h3>3. Dataset and training</h3>
+<p>Dataset: PlantVillage.</p>
+<div class="stat-row">
+<div class="stat-box"><b>54,305</b><span>total images</span></div>
+<div class="stat-box"><b>128 × 128</b><span>image size</span></div>
+<div class="stat-box"><b>4</b><span>convolutional layers</span></div>
+</div>
+<div class="split-bar" role="img" aria-label="Training 38,013, validation 8,146, testing 8,146 images"><span class="split-train" style="width:70%">Training 38,013</span><span class="split-val" style="width:15%">Val 8,146</span><span class="split-test" style="width:15%">Test 8,146</span></div>
+<ul class="plain-steps">
+<li>Images resized and normalized before training.</li>
+<li>No pretrained weights or transfer learning used.</li>
+</ul></div>
+
+<div class="model-card">
+<h3>4. Model performance</h3>
+<div class="stat-row two">
+<div class="stat-box highlight"><b>~96%</b><span>Test accuracy (approximately)</span></div>
+<div class="stat-box highlight"><b>10</b><span>Epochs</span></div>
+</div>
+<p style="margin-top:18px">Evaluated using:</p>
+<div class="chip-row"><span class="chip">Accuracy</span><span class="chip">Precision</span><span class="chip">Recall</span><span class="chip">F1-score</span><span class="chip">Confusion matrix</span></div></div>
+
+<div class="model-card">
+<h3>5. Individual image prediction</h3>
+<ul class="plain-steps">
+<li>Allows users to upload a plant leaf image.</li>
+<li>Automatically preprocesses the uploaded image.</li>
+<li>Predicts the corresponding disease or healthy category.</li>
+<li>Displays the predicted class and confidence score.</li>
+</ul>
+<div class="predict-grid">
+<figure class="predict-figure"><img src="assets/plant-prediction.jpg" alt="Kaggle notebook showing an apple leaf predicted as Apple Cedar apple rust with 100 percent confidence" loading="lazy"><figcaption>Notebook output for an example apple leaf.</figcaption></figure>
+<dl class="predict-list">
+<div><dt>Predicted disease</dt><dd>Apple – Cedar apple rust</dd></div>
+<div><dt>Confidence score</dt><dd>100.0%</dd></div>
+</dl></div></div>
+
+<div class="model-card">
+<h3>6. Overall workflow</h3>
+<ol class="flow-row"><li>PlantVillage Dataset</li><li>Image Preprocessing</li><li>CNN Training</li><li>Model Evaluation</li><li>Image Upload</li><li>Disease Prediction</li></ol></div>
+
+<div class="model-card">
+<h3>7. Web application purpose</h3>
+<p>The system provides an accessible way to identify potential plant leaf diseases through image classification. This model is developed using Kaggle and Deep Learning. It supports nine categories covering tomato, potato, and bell pepper plants.</p>
+<div class="chip-row"><span class="chip">Tomato</span><span class="chip">Potato</span><span class="chip">Bell pepper</span></div></div>
+
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div><a class="brand footer-brand" href="index.html">Kaggle<span>explored</span></a>
+      <p>An independent student guide to the Kaggle platform.</p></div>
+    <p class="footer-note">© 2026 Kagglexplored. All rights reserved.<br>Kaggle and Google are trademarks of their respective owners; this is an independent student project.</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
